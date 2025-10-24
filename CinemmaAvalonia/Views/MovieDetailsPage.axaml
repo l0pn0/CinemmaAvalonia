@@ -1,0 +1,133 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CinemmaAvalonia.Views.MovieDetailsPage"
+			 xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+			 x:DataType="vm:MovieDetailsPageViewModel"
+             Background="#000000">
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<Border Background="#1F1F1F"
+                CornerRadius="12"
+                BorderBrush="#2F2F2F"
+                BorderThickness="1"
+                Padding="24"
+                Width="800"
+                HorizontalAlignment="Center"
+                Margin="40">
+
+			<StackPanel Spacing="24">
+
+				<!-- Верхняя часть: постер + информация -->
+				<StackPanel Orientation="Horizontal" Spacing="20">
+					<!-- Постер -->
+					<Border Width="120" Height="180" Background="#2A2A2A" CornerRadius="8">
+						<TextBlock Text="{Binding Titletext}"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#6B6B6B"/>
+					</Border>
+
+					<!-- Информация -->
+					<StackPanel Spacing="8">
+						<TextBlock Text="{Binding Titletext}"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+
+						<!-- Возраст + год + длительность -->
+						<StackPanel Orientation="Horizontal" Spacing="10">
+							<Border Background="#E50914" Padding="4,2" CornerRadius="4">
+								<TextBlock Text="16+"
+                                           Foreground="White"
+                                           FontWeight="Bold"
+                                           FontSize="12"/>
+							</Border>
+							<TextBlock Text="{Binding ReleaseDate}" Foreground="#BFBFBF" FontSize="14"/>
+							<TextBlock Text="1ч 54мин" Foreground="#BFBFBF" FontSize="14"/>
+						</StackPanel>
+
+						<!-- Рейтинг -->
+						<StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+							<TextBlock Text="★" FontSize="18" Foreground="#FACC15"/>
+							<TextBlock Text="{Binding Rating}" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+							<TextBlock Text="(12,847)" Foreground="#7A7A7A" FontSize="14"/>
+						</StackPanel>
+
+						<!-- Жанры -->
+						<StackPanel Orientation="Horizontal" Spacing="6">
+							<Border Background="#2A2A2A" CornerRadius="6" Padding="6,2">
+								<TextBlock Text="{Binding Genre}" Foreground="#D1D1D1" FontSize="12"/>
+							</Border>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+
+				<!-- Описание -->
+				<StackPanel>
+					<TextBlock Text="Описание"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+					<TextBlock Text="{Binding Descriptiontext}"
+                               TextWrapping="Wrap"
+                               Foreground="#C7C7C7"
+                               Margin="0,6,0,0"
+                               FontSize="14"/>
+				</StackPanel>
+
+				<!-- Ваша оценка -->
+				<StackPanel Spacing="4">
+					<TextBlock Text="Ваша оценка (0–5)"
+							   FontWeight="SemiBold"
+							   FontSize="13"
+							   Foreground="White"/>
+					<NumericUpDown Minimum="0"
+								   Maximum="5"
+								   Value="{Binding ReviewRating}"
+								   Height="36"
+								   CornerRadius="6"
+								   Background="#2A2A2A"
+								   BorderBrush="#3A3A3A"
+								   Foreground="White"
+								   HorizontalAlignment="Left"
+								   Width="120"/>
+				</StackPanel>
+
+				<!-- Написать отзыв -->
+				<StackPanel>
+					<TextBlock Text="Написать отзыв"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+					<TextBox Text="{Binding ReviewText}"
+                             AcceptsReturn="True"
+                             Height="120"
+                             CornerRadius="6"
+                             Background="#2A2A2A"
+                             BorderBrush="#3A3A3A"
+                             TextWrapping="Wrap"
+                             Foreground="#E5E5E5"
+                             Margin="0,8,0,0"/>
+				</StackPanel>
+
+				<!-- Кнопки -->
+				<StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+					<Button Content="Добавить в список"
+                            Background="#2A2A2A"
+                            Foreground="#E5E5E5"
+                            BorderBrush="#3A3A3A"
+                            CornerRadius="6"
+                            Padding="16,6"/>
+
+					<Button Content="Отправить отзыв"
+                            Command="{Binding SendReviewCommand}"
+                            Background="#E50914"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            CornerRadius="6"
+                            Padding="16,6"/>
+				</StackPanel>
+
+			</StackPanel>
+		</Border>
+	</ScrollViewer>
+</UserControl>

@@ -1,0 +1,125 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+             x:Class="CinemmaAvalonia.Views.CatalogPage"
+	         x:DataType="vm:CatalogPageViewModel"
+			 Background="#000000">
+
+	<ScrollViewer Padding="24">
+		<StackPanel Spacing="24" MaxWidth="1800" HorizontalAlignment="Center">
+
+			<!-- Заголовок -->
+			<TextBlock Text="Каталог фильмов" FontSize="28" FontWeight="Bold" Foreground="#E50914"/>
+
+			<!-- Поисковая панель -->
+			<Border Background="#1E1E1E" Padding="16" CornerRadius="12" BorderBrush="#333" BorderThickness="1">
+				<Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+
+					<!-- Поле поиска -->
+					<TextBox Grid.Column="0"
+                             Height="44"
+                             Padding="16,8"
+                             Watermark="Поиск по названию"
+                             FontSize="16"
+                             Background="#2A2A2A"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             Text="{Binding SearchQuery, Mode=TwoWay}"/>
+
+					<!-- ComboBox для жанров -->
+					<ComboBox Grid.Column="1"
+                              MinWidth="180"
+                              Height="44"
+                              FontSize="16"
+                              Background="#2A2A2A"
+                              Foreground="White"
+                              BorderBrush="#333"
+                              ItemsSource="{Binding Genres}"
+                              SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"/>
+
+					<!-- Кнопка поиска -->
+					<Button Grid.Column="2"
+                            Content="Искать"
+                            Width="120"
+                            Height="44"
+                            FontSize="16"
+                            Background="#E50914"
+                            Foreground="White"
+                            Command="{Binding SearchCommand}"/>
+				</Grid>
+			</Border>
+
+			<!-- Сетка фильмов -->
+			<ItemsControl ItemsSource="{Binding FilteredMovies}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<UniformGrid Columns="5" HorizontalAlignment="Stretch"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="vm:CatalogPageViewModel+MoviesItem">
+						<Border Margin="0,0,24,24"
+                                Background="#1E1E1E"
+                                BorderBrush="#333"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Width="260"
+                                Height="360">
+							<StackPanel>
+
+								<!-- Обложка -->
+								<Border CornerRadius="12,12,0,0" Width="260" Height="180" ClipToBounds="True" Background="#2A2A2A">
+									<!-- Можно заменить на <Image Source="{Binding CoverUrl}" Stretch="UniformToFill"/> -->
+								</Border>
+
+								<!-- Контент -->
+								<Border Padding="16">
+									<StackPanel Spacing="6">
+										<TextBlock Text="{Binding Titletext}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="16"
+                                                   Foreground="White"
+                                                   TextWrapping="Wrap"
+                                                   MaxLines="2"
+                                                   LineHeight="20"/>
+
+										<StackPanel Orientation="Horizontal" Spacing="12">
+											<TextBlock Text="{Binding ReleaseDate}" Foreground="#BFBFBF" FontSize="14"/>
+											<TextBlock Text="★" Foreground="#E50914"/>
+											<TextBlock Text="{Binding Rating}" Foreground="#BFBFBF" FontSize="14"/>
+										</StackPanel>
+
+										<!-- Жанр -->
+										<Border Background="#2A2A2A"
+                                                CornerRadius="6"
+                                                Padding="8,4"
+                                                HorizontalAlignment="Left">
+											<TextBlock Text="{Binding Genre}"
+                                                       FontSize="12"
+                                                       Foreground="#E50914"
+                                                       FontWeight="Medium"/>
+										</Border>
+									</StackPanel>
+								</Border>
+
+								<!-- Кнопка "Подробнее" -->
+								<Border Padding="12,0,12,0">
+									<Button Content="Подробнее"
+                                            HorizontalAlignment="Stretch"
+                                            Padding="5"
+                                            Background="#E50914"
+                                            Foreground="White"
+                                            FontSize="14"
+                                            CornerRadius="6"
+                                            Command="{Binding $parent[UserControl].DataContext.OpenDetailsCommand}"
+                                            CommandParameter="{Binding}"/>
+								</Border>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</StackPanel>
+	</ScrollViewer>
+
+</UserControl>

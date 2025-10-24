@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+             x:Class="CinemmaAvalonia.Views.ProfilePage"
+             x:DataType="vm:ProfilePageViewModel"
+             Background="#111111"
+             Padding="30">
+
+	<Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+		<!-- Карточка профиля с фиксированной шириной и ограниченной высотой -->
+		<Border Width="600" MaxHeight="800" Background="#1A1A1A" CornerRadius="10" Padding="30">
+			<ScrollViewer VerticalScrollBarVisibility="Auto">
+				<StackPanel Spacing="15">
+
+					<!-- Аватар и кнопка изменить фото -->
+					<StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+						<Border Width="60" Height="60" CornerRadius="30" Background="#3A3A3A" HorizontalAlignment="Left">
+							<TextBlock Text="ИИ" Foreground="White" FontSize="24" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+						</Border>
+						<Button Content="Изменить фото" Background="#E50914" Foreground="White" Padding="10,5"/>
+					</StackPanel>
+
+					<!-- Поля ввода -->
+					<StackPanel Spacing="10">
+						<TextBlock Text="Имя" Foreground="White"/>
+						<TextBox Background="#2A2A2A" Foreground="White" BorderBrush="#555" Text="Иван Иванов">
+							<TextBox.Styles>
+								<Style Selector="TextBox:focused">
+									<Setter Property="Background" Value="#2A2A2A"/>
+									<Setter Property="BorderBrush" Value="#555"/>
+								</Style>
+							</TextBox.Styles>
+						</TextBox>
+
+						<TextBlock Text="Email" Foreground="White"/>
+						<TextBox Background="#2A2A2A" Foreground="White" BorderBrush="#555" Text="ivan.ivanov@example.com">
+							<TextBox.Styles>
+								<Style Selector="TextBox:focused">
+									<Setter Property="Background" Value="#2A2A2A"/>
+									<Setter Property="BorderBrush" Value="#555"/>
+								</Style>
+							</TextBox.Styles>
+						</TextBox>
+
+						<TextBlock Text="Дата регистрации" Foreground="White"/>
+						<TextBox Background="#2A2A2A" Foreground="White" BorderBrush="#555" Text="01.01.2023">
+							<TextBox.Styles>
+								<Style Selector="TextBox:focused">
+									<Setter Property="Background" Value="#2A2A2A"/>
+									<Setter Property="BorderBrush" Value="#555"/>
+								</Style>
+							</TextBox.Styles>
+						</TextBox>
+					</StackPanel>
+
+					<!-- Любимые жанры -->
+					<TextBlock Text="Любимые жанры" Foreground="White"/>
+					<StackPanel Orientation="Horizontal" Spacing="5">
+						<Border Background="#E50914" Padding="5,2" CornerRadius="5">
+							<TextBlock Text="Фантастика" Foreground="White"/>
+						</Border>
+						<Border Background="#E50914" Padding="5,2" CornerRadius="5">
+							<TextBlock Text="Боевик" Foreground="White"/>
+						</Border>
+						<Border Background="#E50914" Padding="5,2" CornerRadius="5">
+							<TextBlock Text="Драма" Foreground="White"/>
+						</Border>
+					</StackPanel>
+
+					<!-- Статистика -->
+					<StackPanel Orientation="Horizontal" Spacing="20" Margin="0,20,0,0">
+						<Border Background="#2A2A2A" Padding="20" CornerRadius="10" HorizontalAlignment="Center">
+							<StackPanel>
+								<TextBlock Text="127" Foreground="#E50914" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="Просмотрено фильмов" Foreground="White" FontSize="12" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+						<Border Background="#2A2A2A" Padding="20" CornerRadius="10" HorizontalAlignment="Center">
+							<StackPanel>
+								<TextBlock Text="15" Foreground="#E50914" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="В избранном" Foreground="White" FontSize="12" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+					</StackPanel>
+
+					<!-- Сохранить изменения -->
+					<Button Content="Сохранить изменения" Background="#E50914" Foreground="White" Padding="10" Margin="0,20,0,0"/>
+
+				</StackPanel>
+			</ScrollViewer>
+		</Border>
+	</Grid>
+</UserControl>

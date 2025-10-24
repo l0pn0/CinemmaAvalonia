@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+             x:Class="CinemmaAvalonia.Views.LoginPage"
+			 x:DataType="vm:LoginPageViewModel"
+             Background="#000000">
+	<Grid>
+		<Border Width="400" Height="450"
+                Background="#151515"
+                CornerRadius="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="30">
+
+			<StackPanel Spacing="20">
+
+				<!-- Заголовок -->
+				<TextBlock Text="Вход"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+
+				<!-- Email -->
+				<StackPanel>
+					<TextBlock Text="Email" Foreground="#BFBFBF"/>
+					<TextBox Text="{Binding Email, Mode=TwoWay}"
+                             Watermark="ivan.ivanov@example.com"
+                             Height="35"
+                             Background="#1E1E1E"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             CornerRadius="5"/>
+				</StackPanel>
+
+				<!-- Пароль -->
+				<StackPanel>
+					<TextBlock Text="Пароль" Foreground="#BFBFBF"/>
+					<TextBox Text="{Binding Password, Mode=TwoWay}"
+                             PasswordChar="●"
+                             Height="35"
+                             Background="#1E1E1E"
+                             Foreground="White"
+                             BorderBrush="#333"
+                             CornerRadius="5"/>
+				</StackPanel>
+					<CheckBox Content="Запомнить меня"
+                              IsChecked="{Binding RememberMe, Mode=TwoWay}"
+                              Foreground="#BFBFBF"
+                              VerticalAlignment="Center"/>
+
+					<Button Content="Забыли пароль?"
+                            Command="{Binding ForgotPasswordCommand}"
+                            Background="Transparent"
+                            Foreground="#4F46E5"
+                            BorderThickness="0"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Grid.Column="1"/>
+
+				<!-- Кнопка входа -->
+				<Button Content="Войти"
+                        Command="{Binding LoginCommand}"
+                        Height="40"
+                        Background="#E50914"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        CornerRadius="5"/>
+
+				<!-- Ошибка -->
+				<TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="Red"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding HasError}"/>
+
+				<!-- Регистрация -->
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+					<TextBlock Text="Нет аккаунта?" Foreground="#BFBFBF"/>
+					<Button Content="Зарегистрироваться"
+                            Command="{Binding RegisterCommand}"
+                            Background="Transparent"
+                            Foreground="#E50914"
+                            BorderBrush="Transparent"
+                            Padding="0"
+                            Margin="5,0,0,0"
+                            Cursor="Hand"/>
+				</StackPanel>
+
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

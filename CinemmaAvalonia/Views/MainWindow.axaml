@@ -1,0 +1,115 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+        xmlns:views="clr-namespace:CinemmaAvalonia.Views"
+        x:Class="CinemmaAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Cinemma"
+        Width="1920" Height="1080"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="#000000">
+
+	<!-- 🎨 Стили -->
+	<Window.Styles>
+		<!-- 🔸 Базовый стиль кнопок в панели -->
+		<Style Selector="Button.nav">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="FontSize" Value="16"/>
+			<Setter Property="Padding" Value="16,6"/>
+			<Setter Property="Margin" Value="5,0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="CornerRadius" Value="4"/>
+		</Style>
+
+		<!-- Hover/Pressed состояния -->
+		<Style Selector="Button.nav:pointerover">
+			<Setter Property="Background" Value="#222"/>
+		</Style>
+
+		<Style Selector="Button.nav:pressed">
+			<Setter Property="Background" Value="#333"/>
+		</Style>
+
+		<!-- 🔸 Кнопка “Выход” -->
+		<Style Selector="Button.exit">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderBrush" Value="#E50914"/>
+			<Setter Property="Foreground" Value="#E50914"/>
+			<Setter Property="Padding" Value="10,4"/>
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="Margin" Value="5,0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Button.exit:pointerover">
+			<Setter Property="Background" Value="#E50914"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+	</Window.Styles>
+
+	<!-- 🧩 Макет окна -->
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- 🔥 Верхняя панель навигации -->
+		<Border Background="#111" Height="50">
+			<DockPanel Margin="20,0">
+				<!-- Логотип -->
+				<TextBlock Text="CinemaApp"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#E50914"
+                           DockPanel.Dock="Left"
+                           VerticalAlignment="Center"/>
+
+				<!-- Меню справа -->
+				<StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,10,0">
+					<Button Classes="nav"
+                            Content="Главная"
+                            Command="{Binding Navigation.NavigateToHomeCommand}"/>
+
+					<Button Classes="nav"
+                            Content="Каталог"
+                            Command="{Binding Navigation.NavigateToCatalogCommand}"/>
+
+					<Button Classes="nav"
+                            Content="Мой профиль"
+                            Command="{Binding Navigation.NavigateToProfileCommand}"/>
+
+					<StackPanel Grid.Column="2" Orientation="Vertical" Spacing="12">
+						<Button Classes="cta" Content="Войти" Command="{Binding Navigation.NavigateToLoginCommand}"/>
+					</StackPanel>
+				</StackPanel>
+			</DockPanel>
+		</Border>
+
+		<!-- 📄 Основной контент -->
+		<ContentControl Grid.Row="1" Content="{Binding CurrentView}">
+			<ContentControl.DataTemplates>
+				<DataTemplate DataType="{x:Type vm:HomePageViewModel}">
+					<views:HomePage />
+				</DataTemplate>
+
+				<DataTemplate DataType="{x:Type vm:CatalogPageViewModel}">
+					<views:CatalogPage />
+				</DataTemplate>
+
+				<DataTemplate DataType="{x:Type vm:ProfilePageViewModel}">
+					<views:ProfilePage />
+				</DataTemplate>
+
+				<DataTemplate DataType="{x:Type vm:LoginPageViewModel}">
+					<views:LoginPage />
+				</DataTemplate>
+
+			</ContentControl.DataTemplates>
+		</ContentControl>
+
+	</Grid>
+</Window>

@@ -1,0 +1,170 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="clr-namespace:CinemmaAvalonia.ViewModels"
+             x:Class="CinemmaAvalonia.Views.HomePage"
+			 x:DataType="vm:HomePageViewModel"
+			 Background="#000000">
+	
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel Margin="40" Spacing="40">
+
+			<!-- 🌟 Приветствие -->
+			<StackPanel HorizontalAlignment="Center" Spacing="12" Margin="0,20,0,0">
+				<TextBlock Text="Добро пожаловать в CinemaApp"
+                           Foreground="White"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+				<TextBlock Text="Откройте для себя мир кино с нашей обширной коллекцией фильмов. Смотрите трейлеры, читайте отзывы и находите свои любимые фильмы."
+                           Foreground="#BFBFBF"
+                           FontSize="13"
+                           TextAlignment="Center"
+                           MaxWidth="700"
+                           Margin="0,4,0,12"/>
+				<Button Content="Перейти в каталог"
+                        Background="#E50914"
+                        Foreground="White"
+                        Width="150"
+                        Height="36"
+                        CornerRadius="4"
+                        Command="{Binding GoToCatalogCommand}"
+                        HorizontalAlignment="Center"/>
+			</StackPanel>
+
+			<!-- 🎬 Популярные фильмы -->
+			<StackPanel>
+				<TextBlock Text="Популярные фильмы"
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+
+				<ItemsControl ItemsSource="{Binding MovieItems}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<WrapPanel HorizontalAlignment="Center" />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<Border Background="#1E1E1E"
+									CornerRadius="10"
+									Width="220"
+									Height="330"
+									Margin="10">
+								<!-- Здесь задаём отступ между карточками -->
+								<StackPanel Margin="10">
+									<Border Background="#2A2A2A"
+											Height="180"
+											CornerRadius="8"
+											HorizontalAlignment="Stretch">
+										<Image Source="{Binding PosterUrltext}"
+											   Stretch="UniformToFill"
+											   HorizontalAlignment="Center"
+											   VerticalAlignment="Center"/>
+									</Border>
+
+									<TextBlock Text="{Binding Titletext}"
+											   Foreground="White"
+											   FontWeight="Bold"
+											   FontSize="14"
+											   Margin="0,10,0,0"
+											   TextWrapping="Wrap"/>
+									<TextBlock Text="{Binding Genre}"
+											   Foreground="#BFBFBF"
+											   FontSize="12"/>
+									<StackPanel Orientation="Horizontal" Spacing="4" Margin="0,6,0,0">
+										<TextBlock Text="★"
+												   Foreground="#E50914"
+												   FontSize="13"/>
+										<TextBlock Text="{Binding Rating}"
+												   Foreground="White"
+												   FontSize="13"/>
+										<TextBlock Text="•"
+												   Foreground="#BFBFBF"
+												   FontSize="12"
+												   Margin="2,0"/>
+										<TextBlock Text="{Binding ReleaseDate}"
+												   Foreground="#BFBFBF"
+												   FontSize="12"/>
+									</StackPanel>
+								</StackPanel>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</StackPanel>
+			
+
+			<!-- 💡 Почему выбирают нас -->
+			<StackPanel>
+				<TextBlock Text="Почему выбирают нас?"
+                           Foreground="White"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+
+				<UniformGrid Columns="3" Rows="1" Margin="0,10,0,0">
+					<Border Background="#1E1E1E"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+						<StackPanel HorizontalAlignment="Center">
+							<TextBlock Text="🎞️" FontSize="28" TextAlignment="Center"/>
+							<TextBlock Text="Огромная коллекция"
+                                       Foreground="White"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       TextAlignment="Center"
+                                       Margin="0,4,0,2"/>
+							<TextBlock Text="Тысячи фильмов разных жанров и годов выпуска"
+                                       Foreground="#BFBFBF"
+                                       FontSize="11"
+                                       TextAlignment="Center"/>
+						</StackPanel>
+					</Border>
+
+					<Border Background="#1E1E1E"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+						<StackPanel HorizontalAlignment="Center">
+							<TextBlock Text="⚡" FontSize="28" TextAlignment="Center"/>
+							<TextBlock Text="Высокое качество"
+                                       Foreground="White"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       TextAlignment="Center"
+                                       Margin="0,4,0,2"/>
+							<TextBlock Text="Все фильмы в HD и 4K качестве"
+                                       Foreground="#BFBFBF"
+                                       FontSize="11"
+                                       TextAlignment="Center"/>
+						</StackPanel>
+					</Border>
+
+					<Border Background="#1E1E1E"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="5">
+						<StackPanel HorizontalAlignment="Center">
+							<TextBlock Text="⏰" FontSize="28" TextAlignment="Center"/>
+							<TextBlock Text="Круглосуточно"
+                                       Foreground="White"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       TextAlignment="Center"
+                                       Margin="0,4,0,2"/>
+							<TextBlock Text="Смотрите фильмы в любое время"
+                                       Foreground="#BFBFBF"
+                                       FontSize="11"
+                                       TextAlignment="Center"/>
+						</StackPanel>
+					</Border>
+				</UniformGrid>
+			</StackPanel>
+
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>
